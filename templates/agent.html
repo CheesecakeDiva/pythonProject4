@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Досье: {{ agent.code_name }}{% endblock %}
+
+{% block content %}
+
+<div class="form-container card card-agent-detail">
+
+    <h2 class="agent-detail-title">ЛИЧНОЕ ДОСЬЕ №{{ agent.id }}</h2>
+
+    <div class="list-group-item">
+        <strong>Кодовое имя:</strong>
+        <span class="text-info fs-5 agent-value">{{ agent.code_name }}</span>
+    </div>
+
+    <div class="list-group-item">
+        <strong>Контактный номер:</strong>
+        <span class="agent-value">{{ agent.phone if agent.phone else 'НЕДОСТУПНО' }}</span>
+    </div>
+
+    <div class="list-group-item">
+        <strong>Шифрованный Email:</strong>
+        <span class="agent-value">{{ agent.email if agent.email else 'НЕДОСТУПНО' }}</span>
+    </div>
+
+
+    <div class="list-group-item list-group-item-last">
+        <strong>Уровень доступа:</strong>
+        <span class="badge agent-value {% if agent.access_level == 'Совершенно секретно' %}badge-top-secret{% else %}badge-secret{% endif %}">
+            {{ agent.access_level }}
+        </span>
+    </div>
+
+    <div class="btn-container">
+        <a href="{{ url_for('index') }}" class="btn-action btn-secondary">В штаб</a>
+        <a href="{{ url_for('edit_agent', id=agent.id) }}" class="btn-action btn-warning">Изменить данные</a>
+    </div>
+</div>
+{% endblock %}
+
+
+

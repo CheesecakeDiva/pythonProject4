@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Шпионская база данных{% endblock %}</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
+</head>
+<body>
+
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="{{ url_for('index') }}">🕵️‍♂️ МИ-6: АГЕНТЫ</a>
+        <div class="nav-links" style="display: flex; align-items: center;">
+            <a href="{{ url_for('index') }}">Все досье</a>
+            <a class="btn-add" href="{{ url_for('add_agent') }}">+ Добавить агента</a>
+            <!-- Кнопка переключения темы -->
+            <button id="theme-toggle" class="theme-toggle-btn">☀️ Светлая тема</button>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- script.js -->
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=1"></script>
+</body>
+</html>
+
+
+
